@@ -1,0 +1,109 @@
+/* Lighter cut of Instrument Sans for the headline (tools/thin.py) */
+@font-face { font-family: 'Instrument Sans'; src: url('/assets/instrument-sans-300.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+/* Home. The phone and the tiles are measured in --u: one design point at the current scale. */
+
+/* Hero */
+.hero { --phone-w: min(490px, 86vw); --u: calc(var(--phone-w) / 490); position: relative; overflow: clip; text-align: center; }
+.hero h1 { margin: 56px auto 0; font-weight: 300; font-size: min(62px, 14.2vw); line-height: 1.0357; letter-spacing: -.06em; }
+.hero__sub { margin: 22px auto 0; padding: 0 var(--gutter); font-size: clamp(18px, 5.2vw, 20px); line-height: 24px; letter-spacing: -.06em; }
+.hero__badge { height: 48px; margin-top: 39px; }
+
+.scan { position: relative; width: var(--phone-w); height: calc(var(--u) * 720); margin: 35px auto 0; cursor: default; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.scan p { margin: 0; }
+.scan__screen, .scan__view { position: absolute; left: calc(var(--u) * 21); top: calc(var(--u) * 11); width: calc(var(--u) * 447); height: calc(var(--u) * 709); border-radius: calc(var(--u) * 52) calc(var(--u) * 52) 0 0; overflow: hidden; }
+.scan__screen, .bulk__screen { background: linear-gradient(#242426, #1c1c1e); }
+.scan__tint { position: absolute; inset: 0; opacity: 0; }
+.scan__glow { position: absolute; inset: 0 0 calc(var(--u) * -120) 0; border-radius: inherit; box-shadow: inset 0 0 calc(var(--u) * 30) var(--light); opacity: 0; }
+.scan__frame { position: absolute; left: 0; top: 0; display: block; width: 100%; height: auto; pointer-events: none; }
+.scan__stack { position: absolute; inset: 0; transform-origin: calc(var(--u) * 224.5) calc(var(--u) * 388); }
+.scan__card, .scan__rig { position: absolute; left: calc(var(--u) * 60); top: calc(var(--u) * 158); width: calc(var(--u) * 329); height: calc(var(--u) * 460); border-radius: calc(var(--u) * 16); }
+.scan__card { box-shadow: 0 0 calc(var(--u) * 22.2) rgb(0 0 0 / .4); }
+.scan__card + .scan__card { opacity: 0; }
+.scan__card img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.scan__glass { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.scan__beam { position: absolute; inset: 0 0 auto; height: 42%; background: linear-gradient(transparent, rgb(255 255 255 / .24), transparent); opacity: 0; }
+.scan__overlay { position: absolute; inset: 0; color: #fff; font-family: 'Geist', var(--font); pointer-events: none; }
+.scan__label { position: absolute; left: 0; right: 0; top: calc(var(--u) * 93); font-size: max(11px, var(--u) * 14); line-height: 1.3; letter-spacing: -.06em; color: rgb(255 255 255 / .5); }
+.scan__total { position: absolute; left: calc(var(--u) * .5); right: 0; top: calc(var(--u) * 111); font-size: max(17px, var(--u) * 24); line-height: 1.3; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.scan__held { display: none; }
+.is-live .scan__zero { display: none; }
+.roll { display: inline-flex; justify-content: center; height: 1.3em; }
+.roll > * { display: inline-block; }
+.roll__cell { position: relative; width: calc(1ch - .06em); }
+.roll__cell > span { position: absolute; left: -.5em; right: -.5em; top: 0; text-align: center; letter-spacing: 0; opacity: 0; }
+
+.scan__result { position: absolute; left: 0; right: 0; top: calc(var(--u) * 355); line-height: 1.3; white-space: nowrap; text-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 4) rgb(0 0 0 / .51); }
+.scan__result p { opacity: 0; letter-spacing: -.06em; }
+.scan__name { font-weight: 500; font-size: calc(var(--u) * 20); color: rgb(255 255 255 / .8); }
+.scan__price { font-weight: 600; font-size: calc(var(--u) * 64); }
+
+/* Shown on keyboard focus and while paused (clicking the phone pauses it too). */
+.scan-toggle { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; padding: 8px 14px; border: 0; border-radius: 999px; background: #fff; color: #000; font: 500 14px/1 var(--font); letter-spacing: -.02em; opacity: 0; pointer-events: none; transition: opacity 150ms ease; }
+.scan-toggle:focus-visible, .scan-toggle.is-shown { opacity: 1; pointer-events: auto; }
+
+/* Features */
+.features { position: relative; z-index: 1; padding: 64px clamp(20px, 2.9vw, 50px) 70px; background: var(--night); box-shadow: 0 0 75px rgb(0 0 0 / .5); }
+.features__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 383px)); gap: 48px clamp(20px, 1.85vw, 32px); justify-content: center; }
+.feature h2 { max-width: 302px; margin: 21px 0 0; color: var(--text-hi); font-weight: 600; font-size: 20px; line-height: 24px; letter-spacing: -.04em; }
+.feature > p { max-width: 302px; min-height: 36px; margin: 6px 0 0; color: var(--text-lo); font-size: 15px; line-height: 18px; letter-spacing: -.04em; }
+
+.art { --u: calc(100cqw / 383); container-type: inline-size; position: relative; aspect-ratio: 383 / 351; border-radius: 19px; overflow: hidden; background: var(--well); pointer-events: none; }
+/* A whole phone: the app screen, then the rendered frame (assets/phone.webp) over it. */
+.phone { position: absolute; aspect-ratio: 980 / 2000; }
+.phone::before, .bulk::before { content: ''; position: absolute; inset: .7% 1.95%; border-radius: 17.5% / 8.55%; background: #000; box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 5) rgb(0 0 0 / .1), 0 calc(var(--u) * 10) calc(var(--u) * 24) rgb(0 0 0 / .12); }
+.phone__screen { position: absolute; left: 4.6%; top: 2%; width: 90.8%; height: 96%; border-radius: 12.6% / 5.9%; object-fit: cover; }
+.phone__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.phone--back { left: calc(var(--u) * 15); top: calc(var(--u) * 36); width: calc(var(--u) * 190); }
+.phone--front { left: calc(var(--u) * 223); top: calc(var(--u) * -91); width: calc(var(--u) * 208); }
+
+/* Bulk scan: the phone again, reading a spread of nine. */
+.bulk { position: absolute; left: calc(var(--u) * 67); top: calc(var(--u) * 23); width: calc(var(--u) * 250); height: calc(var(--u) * 510); color: #fff; font-family: 'Geist', var(--font); text-align: center; }
+.bulk p { margin: 0; }
+.bulk__screen { position: absolute; left: calc(var(--u) * 10); top: calc(var(--u) * 7); width: calc(var(--u) * 231); height: calc(var(--u) * 496); border-radius: calc(var(--u) * 25); }
+.bulk__frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.bulk__label, .bulk__total { position: absolute; left: 0; right: 0; line-height: 1.3; letter-spacing: -.06em; white-space: nowrap; }
+.bulk__label { top: calc(var(--u) * 49); font-size: calc(var(--u) * 10); color: rgb(255 255 255 / .5); }
+.bulk__total { top: calc(var(--u) * 62); font-size: calc(var(--u) * 20); font-variant-numeric: tabular-nums; }
+.bulk__grid { position: absolute; left: calc(var(--u) * 24); top: calc(var(--u) * 102); width: calc(var(--u) * 203); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 7); }
+.bulk__card { position: relative; aspect-ratio: 5 / 7; border-radius: calc(var(--u) * 4.5); overflow: hidden; box-shadow: 0 0 calc(var(--u) * 10) rgb(0 0 0 / .4); }
+.bulk__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bulk__card i { position: absolute; inset: 0; background: #000; opacity: .42; }
+.bulk__card b { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; font-weight: 600; font-size: calc(var(--u) * 17); line-height: 1; letter-spacing: -.06em; text-shadow: 0 0 calc(var(--u) * 5) rgb(0 0 0 / .6); }
+.bulk__card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 calc(var(--u) * 1.1) rgb(255 255 255 / .75); }
+.bulk__beam { position: absolute; left: calc(var(--u) * 10); top: calc(var(--u) * 92); width: calc(var(--u) * 231); height: calc(var(--u) * 80); background: linear-gradient(transparent, rgb(255 255 255 / .22), transparent); opacity: 0; }
+
+@media (min-width: 1280px) {
+  .features__grid { row-gap: 0; }
+  .feature { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+}
+@media (max-width: 1279px) { .features__grid { grid-template-columns: repeat(2, minmax(0, 440px)); } }
+@media (max-width: 639px) { .features__grid { grid-template-columns: minmax(0, 480px); } .feature > p { min-height: 0; } }
+@media (max-width: 560px) { .hero h1 { margin-top: 40px; } }
+
+/* FAQ */
+.faq { position: relative; z-index: 1; padding: 34px var(--gutter) 104px; background: var(--night); }
+.faq h2 { margin: 0; color: var(--text-hi); font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -.06em; text-align: center; }
+.faq__list { width: min(680px, 100%); margin: 28px auto 0; }
+.faq details { border-bottom: 1px solid rgb(255 255 255 / .1); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; color: var(--text-hi); font-weight: 600; font-size: 18px; line-height: 24px; letter-spacing: -.04em; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: none; width: 14px; height: 14px; background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat; opacity: .55; }
+.faq details[open] summary::after { background-size: 100% 1.5px, 0 0; }
+.faq p { max-width: 580px; margin: 0; padding: 0 0 22px; color: #a0a0a0; font-size: 16px; line-height: 23px; letter-spacing: -.03em; text-wrap: pretty; }
+@media (hover: hover) and (pointer: fine) { .faq summary:hover::after { opacity: 1; } }
+@media (max-width: 560px) { .faq { padding-top: 10px; padding-bottom: 72px; } .faq h2 { font-size: 34px; } .faq__list { margin-top: 20px; } .faq summary { font-size: 17px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .faq details { interpolate-size: allow-keywords; }
+  .faq details::details-content { block-size: 0; overflow: clip; transition: block-size 220ms ease, content-visibility 220ms allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; }
+}
+
+/* Reduced motion, or no script: one finished recognition, held. */
+@media (prefers-reduced-motion: reduce) {
+  .scan__card:first-child { opacity: .5; }
+  .scan__result:first-of-type p { opacity: 1; }
+  .scan__zero { display: none; }
+  .scan__held { display: inline; }
+  .scan-toggle { display: none; }
+}
+.is-live .bulk__held { display: none; }
